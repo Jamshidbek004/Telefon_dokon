@@ -1,0 +1,18 @@
+<h2>Buyurtma qo‘shish</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>Mijoz tanlang:</label>
+    <select name="customer">
+        {% for customer in customers %}
+        <option value="{{ customer.id }}">{{ customer.first_name }} {{ customer.last_name }}</option>
+        {% endfor %}
+    </select>
+
+    <h3>Mahsulotlar:</h3>
+    {% for product in products %}
+        <input type="checkbox" name="products" value="{{ product.id }}"> {{ product.name }} ({{ product.price }})
+        <input type="number" name="quantities" value="1" min="1" max="{{ product.stock }}"><br>
+    {% endfor %}
+
+    <button type="submit">Saqlash</button>
+</form>
